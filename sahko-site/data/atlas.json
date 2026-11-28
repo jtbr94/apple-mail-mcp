@@ -1,0 +1,80 @@
+{
+  "viewBox": [
+    1000,
+    437
+  ],
+  "countries": {
+    "Brazil": {
+      "x": 35.42,
+      "y": 64.19,
+      "bbox": [
+        29.53,
+        50.76,
+        40.39,
+        83.25
+      ]
+    },
+    "Colombia": {
+      "x": 29.74,
+      "y": 51.89,
+      "bbox": [
+        28.06,
+        44.62,
+        31.43,
+        58.92
+      ]
+    },
+    "Guatemala": {
+      "x": 25.35,
+      "y": 41.88,
+      "bbox": [
+        24.77,
+        40.11,
+        25.93,
+        43.52
+      ]
+    },
+    "Ethiopia": {
+      "x": 60.92,
+      "y": 47.86,
+      "bbox": [
+        59.11,
+        42.49,
+        63.21,
+        52.31
+      ]
+    }
+  },
+  "regions": {
+    "cerrado": {
+      "x": 37.9,
+      "y": 70.87,
+      "region": "Minas Gerais"
+    },
+    "minas": {
+      "x": 37.9,
+      "y": 70.87,
+      "region": "Minas Gerais"
+    },
+    "cauca": {
+      "x": 28.66,
+      "y": 53.19,
+      "region": "Cauca"
+    },
+    "antigua": {
+      "x": 25.18,
+      "y": 42.82,
+      "region": "Sacatepéquez"
+    },
+    "yirgacheffe": {
+      "x": 60.17,
+      "y": 49.71,
+      "region": "Southern Nations"
+    },
+    "guji": {
+      "x": 60.7,
+      "y": 48.82,
+      "region": "Oromia"
+    }
+  }
+}
