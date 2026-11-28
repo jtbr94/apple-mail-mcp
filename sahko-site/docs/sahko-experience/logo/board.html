@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sahkō · the ō mark</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400;500&display=swap">
+<style>
+:root{--bg:#f7f5f3;--fg:#1c1917;--muted:rgba(28,25,23,.6);--line:#e5e0d6;--surface:#ebe7de}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:300 14px/1.35 Inter,system-ui,sans-serif;letter-spacing:-.01em;width:1600px}
+.board{padding:56px 64px 64px}
+.row{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:40px 0;border-top:1px solid var(--line);align-items:start}
+.row:first-of-type{border-top:0;padding-top:0}
+.k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.k b{display:block;font:400 22px/1.1 "Instrument Serif",serif;letter-spacing:-.02em;text-transform:none;color:var(--fg);margin-top:8px}
+.k p{margin:10px 0 0;font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted);line-height:1.45}
+.serif{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.03em}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cell{border:1px solid var(--line);padding:28px 24px 18px;display:flex;flex-direction:column;align-items:center;gap:18px;min-height:230px;justify-content:space-between}
+.cell.dark{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.cell .cap{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:inherit;opacity:.6;align-self:flex-start}
+.wm{font-size:92px;line-height:1;white-space:nowrap;color:#c9c2b4}
+.wm .o{color:var(--fg)}
+.lock{display:flex;align-items:center;gap:28px}
+.label{width:300px;height:300px;background:#fbfaf8;border:1px solid var(--line);padding:22px;position:relative;font-size:9px;line-height:1.35;letter-spacing:0}
+.label .lw{font:400 18px/1 "Instrument Serif",serif;letter-spacing:-.03em}
+.label .lm{position:absolute;right:22px;top:22px}
+.label p{margin:0}
+.bagwrap{display:flex;align-items:flex-end;gap:40px}
+.bag{width:380px;height:420px;background:linear-gradient(180deg,#f3f1ea,#e8e4da);border-radius:4px 4px 2px 2px;position:relative;box-shadow:0 20px 40px -24px rgba(28,25,23,.35)}
+.bag::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:#e3dfd4;border-radius:4px 4px 0 0}
+.bag .label{position:absolute;left:26px;bottom:26px;width:150px;height:150px;padding:11px;font-size:5px}
+.bag .label .lw{font-size:10px}
+.note{font-size:12px;color:var(--muted);max-width:440px}
+svg{display:block}
+</style></head><body><div class="board">
+
+<div class="row">
+  <div class="k">Sahkō<b>The mark is the ō.</b><p>A disc beneath a line: the sun just under the horizon, which is what dawn is. It is drawn from the letter the brand already owns, it says the Japanese reading, and nothing has to be added to the wordmark.</p></div>
+  <div>
+    <div class="cells">
+      <div class="cell"><span class="cap">01 · from the wordmark</span><div class="wm serif">Sahk<span class="o">ō</span></div><span class="cap">&nbsp;</span></div>
+      <div class="cell"><span class="cap">02 · hairline · web, label</span><svg width="160" height="160" viewBox="0 0 160 160" fill="none" stroke="#1c1917"><line x1="22" y1="44" x2="138" y2="44" stroke-width="1.5"/><circle cx="80" cy="104" r="44" stroke-width="1.5"/></svg><span class="cap">&nbsp;</span></div>
+      <div class="cell"><span class="cap">03 · solid · stamp, embroidery</span><svg width="160" height="160" viewBox="0 0 160 160" fill="#1c1917"><rect x="22" y="40" width="116" height="5" rx="2.5"/><circle cx="80" cy="104" r="44"/></svg><span class="cap">&nbsp;</span></div>
+      <div class="cell dark"><span class="cap">04 · reversed · foil, thread</span><svg width="160" height="160" viewBox="0 0 160 160" fill="#f7f5f3"><rect x="22" y="40" width="116" height="5" rx="2.5"/><circle cx="80" cy="104" r="44"/></svg><span class="cap">&nbsp;</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="k">Construction<b>One rule.</b><p>The line is longer than the disc by a third on each side, sits one radius above it, and never touches it. The gap is the hour before sunrise. Solid and hairline versions share the same geometry, only the stroke changes.</p></div>
+  <div class="cells" style="grid-template-columns:1.2fr 1fr 1fr">
+    <div class="cell" style="align-items:flex-start"><span class="cap">geometry</span>
+      <svg width="420" height="200" viewBox="0 0 420 200" fill="none" stroke="#1c1917" stroke-width="1">
+        <g stroke="#c9c2b4" stroke-dasharray="3 4"><line x1="60" y1="20" x2="60" y2="190"/><line x1="360" y1="20" x2="360" y2="190"/><line x1="105" y1="20" x2="105" y2="190"/><line x1="315" y1="20" x2="315" y2="190"/><line x1="20" y1="58" x2="400" y2="58"/><line x1="20" y1="110" x2="400" y2="110"/></g>
+        <line x1="60" y1="58" x2="360" y2="58" stroke-width="2"/><circle cx="210" cy="140" r="52" stroke-width="2"/>
+        <g font-family="Inter" font-size="10" fill="#8b8579" stroke="none"><text x="212" y="52">r</text><text x="78" y="178">r/3</text><text x="326" y="178">r/3</text><text x="30" y="88">gap = r</text><text x="214" y="100">1 · 3</text></g>
+      </svg></div>
+    <div class="cell"><span class="cap">favicon · 16 px</span><div style="display:flex;gap:18px;align-items:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="#1c1917"><rect x="2" y="3" width="12" height="1.5"/><circle cx="8" cy="10.5" r="4.5"/></svg><svg width="32" height="32" viewBox="0 0 16 16" fill="#1c1917"><rect x="2" y="3" width="12" height="1.5"/><circle cx="8" cy="10.5" r="4.5"/></svg><svg width="64" height="64" viewBox="0 0 16 16" fill="#1c1917"><rect x="2" y="3" width="12" height="1.5"/><circle cx="8" cy="10.5" r="4.5"/></svg></div><span class="cap">survives at any size</span></div>
+    <div class="cell"><span class="cap">the macron as system</span><div style="width:100%;font-size:13px;line-height:2.1"><div><span style="display:inline-block;width:24px;height:1.5px;background:#1c1917;vertical-align:middle;margin-right:10px"></span>Inspect</div><div><span style="display:inline-block;width:24px;height:1.5px;background:#1c1917;vertical-align:middle;margin-right:10px"></span>No. 05 / 06 · Lot GUJ01W-25</div><div style="display:flex;gap:6px;margin-top:8px"><i style="width:28px;height:1.5px;background:#1c1917"></i><i style="width:14px;height:1.5px;background:#e5e0d6"></i><i style="width:14px;height:1.5px;background:#e5e0d6"></i></div></div><span class="cap">already on the site</span></div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="k">Lockups<b>Quiet, mixed case.</b><p>The wordmark stays as the brand file has it: PP Eiko Medium, mixed case, tight. No letterspaced capitals. The tagline is set small in the light sans, never beside the mark, and only where there is room for a sentence.</p></div>
+  <div class="cells" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="cell" style="align-items:flex-start"><span class="cap">horizontal</span><div class="lock"><svg width="44" height="44" viewBox="0 0 160 160" fill="#1c1917"><rect x="22" y="40" width="116" height="5" rx="2.5"/><circle cx="80" cy="104" r="44"/></svg><span class="serif" style="font-size:56px;line-height:1">Sahkō</span></div><span class="cap">&nbsp;</span></div>
+    <div class="cell"><span class="cap">stacked</span><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><svg width="40" height="40" viewBox="0 0 160 160" fill="none" stroke="#1c1917" stroke-width="7"><line x1="22" y1="44" x2="138" y2="44"/><circle cx="80" cy="104" r="44"/></svg><span class="serif" style="font-size:40px;line-height:1">Sahkō</span><span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">The fragrance of dawn</span></div><span class="cap">&nbsp;</span></div>
+    <div class="cell" style="align-items:flex-start"><span class="cap">wordmark alone</span><span class="serif" style="font-size:64px;line-height:1">Sahkō</span><p class="note">Most of the time this is all that appears. The mark is for the places a word cannot go: a cap, a mug, a stamp on the bag's seal, a favicon.</p></div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="k">Applications<b>Where it sits.</b><p>The label keeps its place, lower left, small, with the data. The mark is a corner detail on the label and the only thing on the cap and mug. It is never the hero of the pack.</p></div>
+  <div class="bagwrap">
+    <div class="bag"><div class="label"><div class="lw">Sahkō</div><svg class="lm" width="14" height="14" viewBox="0 0 160 160" fill="#1c1917"><rect x="22" y="40" width="116" height="5" rx="2.5"/><circle cx="80" cy="104" r="44"/></svg><p style="margin-top:12px;font-size:6px">Guji</p><p style="margin-top:8px">Region: Uraga, Guji Zone, Ethiopia<br>Varietal: JARC selections 74110, 74112</p><p style="margin-top:6px">Processing: Washed<br>Harvest: Dec 2025–Jan 2026</p><p style="margin-top:6px">Acidity: Bright<br>Body: Light</p><p style="margin-top:8px">Lot #: GUJ01W-25</p></div></div>
+    <div class="label"><div class="lw">Sahkō</div><svg class="lm" width="26" height="26" viewBox="0 0 160 160" fill="#1c1917"><rect x="22" y="40" width="116" height="5" rx="2.5"/><circle cx="80" cy="104" r="44"/></svg><p style="margin-top:22px;font-size:12px">Guji</p><p style="margin-top:14px">Region: Uraga, Guji Zone, Ethiopia<br>Varietal: JARC selections 74110, 74112</p><p style="margin-top:10px">Processing: Washed<br>Harvest: Dec 2025–Jan 2026</p><p style="margin-top:10px">Acidity: Bright<br>Body: Light</p><p style="margin-top:14px">Lot #: GUJ01W-25</p></div>
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <div style="width:220px;height:150px;border-radius:0 0 90px 90px/0 0 60px 60px;background:#efece5;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative"><svg width="26" height="26" viewBox="0 0 160 160" fill="#1c1917"><rect x="22" y="40" width="116" height="5" rx="2.5"/><circle cx="80" cy="104" r="44"/></svg><span class="cap" style="position:absolute;left:12px;top:10px">cap · thread</span></div>
+      <div style="width:220px;height:170px;border-radius:14px 14px 40px 40px;background:#f1eee7;border:1px solid var(--line);display:flex;align-items:flex-end;justify-content:center;padding-bottom:30px;position:relative"><svg width="22" height="22" viewBox="0 0 160 160" fill="none" stroke="#1c1917" stroke-width="7"><line x1="22" y1="44" x2="138" y2="44"/><circle cx="80" cy="104" r="44"/></svg><span class="cap" style="position:absolute;left:12px;top:10px">mug · glaze</span></div>
+    </div>
+  </div>
+</div>
+
+</div></body></html>
