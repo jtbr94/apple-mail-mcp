@@ -3,7 +3,7 @@
    Desktop and phone are composed separately: see the two @media blocks at the end. */
 :root {
   --bg: #f5f3ec; --fg: #111110; --muted: rgba(17, 17, 16, 0.62); --faint: rgba(17, 17, 16, 0.08);
-  --line: #e5e0d6; --surface: #ebe7de; --glass: rgba(245, 243, 236, 0.72); --dark: #252523; --on-dark: #f5f3ec; --error: #8a3b2a;
+  --line: #e5e0d6; --surface: #ebe7de; --glass: rgba(245, 243, 236, 0.72); --dark: #252523; --on-dark: #f5f3ec; --cream: #f7f5f3; --error: #8a3b2a;
   --serif: "Instrument Serif", "PP Eiko", Georgia, serif;
   --sans: "Inter", "Modern Gothic", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --bar-h: 30px; --header-h: 72px; --col-max: 1200px; --pad: 40px; --gap: 24px;
@@ -125,8 +125,9 @@ strong { font-weight: 400; }
 .pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); white-space: nowrap; }
 
 /* ---------- Banner + detail ---------- */
-.banner { position: relative; height: 420px; display: flex; align-items: center; justify-content: center; background: var(--dark); color: var(--on-dark); overflow: hidden; }
-.banner .crumbs { position: absolute; left: var(--pad); top: 22px; opacity: 0.85; }
+/* The roasted beans were photographed for the original site's cream ground, so the banner stays cream in both themes. */
+.banner { position: relative; height: 420px; display: flex; align-items: center; justify-content: center; background: var(--cream); color: #111110; border-bottom: 1px solid #e5e0d6; overflow: hidden; }
+.banner .crumbs { position: absolute; left: var(--pad); top: 22px; color: rgba(17, 17, 16, 0.62); }
 .banner-img { height: 92%; width: auto; }
 .banner.light { background: var(--surface); color: var(--fg); height: 440px; }
 .banner-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
