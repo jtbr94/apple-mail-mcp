@@ -65,7 +65,8 @@
     ],
     "origin": {
       "country": "Brazil",
-      "region": "Cerrado, Minas Gerais"
+      "region": "Cerrado, Minas Gerais",
+      "admin1": "Minas Gerais"
     },
     "intro": "A clean, sun-dried natural that anchors espresso or rounds out a filter blend.",
     "notes": [
@@ -141,7 +142,8 @@
     ],
     "origin": {
       "country": "Brazil",
-      "region": "Sul de Minas, Minas Gerais"
+      "region": "Sul de Minas, Minas Gerais",
+      "admin1": "Minas Gerais"
     },
     "intro": "A creamy natural dried on the cherry, soft and sweet.",
     "notes": [
@@ -219,7 +221,8 @@
     ],
     "origin": {
       "country": "Colombia",
-      "region": "Cauca"
+      "region": "Cauca",
+      "admin1": "Cauca"
     },
     "intro": "A high-altitude washed lot, clean across filter methods.",
     "notes": [
@@ -297,7 +300,8 @@
     ],
     "origin": {
       "country": "Guatemala",
-      "region": "San Cristobal el Bajo, Antigua"
+      "region": "San Cristobal el Bajo, Antigua",
+      "admin1": "Sacatepéquez"
     },
     "intro": "A classic washed Bourbon with a green-apple lift.",
     "notes": [
@@ -376,7 +380,9 @@
     ],
     "origin": {
       "country": "Ethiopia",
-      "region": "Uraga, Guji Zone, Oromia"
+      "region": "Uraga, Guji Zone, Oromia",
+      "admin1": "Oromia",
+      "zone": "Guji Zone"
     },
     "intro": "A bright washed Ethiopian built for filter brewing.",
     "notes": [
@@ -454,7 +460,9 @@
     ],
     "origin": {
       "country": "Ethiopia",
-      "region": "Yirgacheffe, Gedeo Zone"
+      "region": "Yirgacheffe, Gedeo Zone",
+      "admin1": "Southern Nations",
+      "zone": "Gedeo Zone"
     },
     "intro": "A floral washed heirloom from Gedeo.",
     "notes": [

@@ -22,7 +22,7 @@ Without Stripe keys everything works except payment: the button explains that pr
 - `src/templates.mjs` – every page as a template; `src/icons.mjs` – the monoline sensory icons.
 - `public/assets/collection.js` – Collection / Origin / Profile filters and the atlas; `site.js` – theme, menu, forms, date; `styles.css` – all styling and tokens, with separate desktop, tablet and phone blocks.
 - `api/checkout.js`, `api/session.js`, `api/webhook.js` – Stripe; `api/inquiry.js` – wholesale/contact relay.
-- `scripts/build.mjs` – renders `public/`; `scripts/atlas.mjs` – builds the Origin Atlas SVG from Natural Earth data (public domain, via the `world-atlas` package); `scripts/server.mjs` – local server. `vercel.json` – build + legacy redirects.
+- `scripts/build.mjs` – renders `public/`; `scripts/atlas.mjs` – builds the Origin Atlas SVG from Natural Earth data (public domain, via the `world-atlas` package) plus the state-level detail in `data/regions.json`, which `scripts/regions.py` extracts from the Natural Earth 1:10m admin-1 shapefile (run it only when origins change); `scripts/server.mjs` – local server. `vercel.json` – build + legacy redirects.
 
 ## Routes
 `/` gallery · `/coffee/<slug>/` coffee (static, no JS needed) · `/about/` · `/wholesale/` · `/contact/` · `/success/`. The old Framer product URLs `/wholesale/<slug>` redirect.

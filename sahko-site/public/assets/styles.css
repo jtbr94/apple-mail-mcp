@@ -93,19 +93,40 @@ strong { font-weight: 400; }
 .empty { padding: 32px var(--pad); border-top: 1px solid var(--line); }
 
 /* Atlas inside the filters */
-.atlas { max-width: 720px; color: var(--fg); }
+.atlas { color: var(--fg); }
+.atlas-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 10px; }
+.atlas-title { font-family: var(--serif); font-size: 22px; letter-spacing: -0.02em; }
+.atlas-back { display: none; }
+.atlas.is-zoomed .atlas-back { display: inline; }
 .atlas-frame { position: relative; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
-.atlas-pan { position: absolute; inset: 0; transition: transform 700ms var(--ease); transform-origin: 50% 50%; }
+.atlas-pan { position: absolute; inset: 0; transition: transform 900ms var(--ease); transform-origin: 0 0; will-change: transform; }
 .atlas-map { position: absolute; inset: 0; opacity: 0.6; }
-.atlas-map svg { width: 100%; height: 100%; display: block; }
+.atlas-map svg { width: 100%; height: 100%; display: block; overflow: visible; }
+/* the map is scaled with a CSS transform, so stroke widths are divided by the zoom to stay hairline */
+.atlas-map svg path { stroke-width: calc(0.6 / var(--zoom, 1)); }
+.atlas-map .atlas-borders { stroke-width: calc(0.35 / var(--zoom, 1)); }
+.atlas-map .atlas-origin { stroke-width: calc(0.9 / var(--zoom, 1)); transition: opacity 400ms var(--ease); }
+.atlas.is-zoomed .atlas-origin { opacity: 0; }
+.atlas-detail { opacity: 0; transition: opacity 500ms var(--ease) 300ms; }
+.atlas.is-zoomed .atlas-detail[data-country].is-on { opacity: 1; }
+.atlas.is-zoomed .atlas-land, .atlas.is-zoomed .atlas-borders { opacity: 0.25; }
+.atlas-map .atlas-admin { stroke-width: calc(0.5 / var(--zoom, 1)); opacity: 0.7; }
+.atlas-map .atlas-region { stroke-width: calc(1.1 / var(--zoom, 1)); fill: var(--line); cursor: pointer; transition: fill 240ms var(--ease); }
+.atlas-region:hover, .atlas-region.is-on { fill: var(--muted); fill-opacity: 0.35; }
 .atlas-origin { pointer-events: all; cursor: pointer; transition: fill 240ms var(--ease); }
 .atlas-origin:hover { fill: var(--faint); }
 .atlas-origin.is-on { fill: var(--line); stroke-width: 1.2; }
-.marker { position: absolute; z-index: 2; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 5px; border: 1px solid var(--faint); border-radius: 999px; background: var(--glass); color: var(--fg); cursor: pointer; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.marker { position: absolute; z-index: 2; transform: translate(-50%, -50%); transition: left 900ms var(--ease), top 900ms var(--ease), opacity 400ms var(--ease); display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 5px; border: 1px solid var(--faint); border-radius: 999px; background: var(--glass); color: var(--fg); cursor: pointer; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .marker svg { width: 10px; height: 12px; }
 .marker-label { font-size: 12px; letter-spacing: 0; }
 .marker:hover { border-color: var(--muted); }
 .marker[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.atlas.is-zoomed .marker.country { opacity: 0; pointer-events: none; }
+.marker.region { opacity: 0; pointer-events: none; }
+.atlas.is-zoomed .marker.region.is-on { opacity: 1; pointer-events: auto; }
+.marker.region .marker-label { display: inline; }
+.marker.region .marker-sub { display: block; font-size: 11px; color: var(--muted); letter-spacing: 0; }
+.marker[aria-pressed="true"] .marker-sub { color: inherit; opacity: 0.7; }
 
 /* ---------- Panels (one per coffee) ---------- */
 .panel { display: grid; grid-template-columns: 2fr 3fr; min-height: 420px; border-top: 1px solid var(--line); }
@@ -243,8 +264,8 @@ strong { font-weight: 400; }
   .col-title { font-size: 34px; }
   .modes { gap: 18px; margin-top: 6px; }
   .filters { padding: 14px var(--pad); }
-  .atlas { max-width: none; }
-  .marker-label { display: none; }
+  .marker.country .marker-label { display: none; }
+  .atlas-title { font-size: 18px; }
   .marker { padding: 5px; }
 
   /* phone: a two-up card grid instead of wide panels */
@@ -280,3 +301,5 @@ strong { font-weight: 400; }
   .footer-base { flex-direction: column; gap: 6px; }
 }
 @media (max-width: 359.98px) { .panels { grid-template-columns: 1fr; } .panel:nth-child(odd) { border-right: 0; } .offers { grid-template-columns: 1fr; } }
+
+.atlas-note { margin-top: 8px; }

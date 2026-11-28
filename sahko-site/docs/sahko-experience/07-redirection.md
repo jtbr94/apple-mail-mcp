@@ -31,3 +31,11 @@ Catalogue data and sensory families, Stripe Checkout and the inquiry relay, them
 
 ## Removed
 The orbital carousel, the shared-element inspection and their tests and controller (in git history under commits "Rebuild the Sahkō site as The Coffee Atelier" and "Add the Origin Atlas"). The home no longer needs hash routing in the sandbox.
+
+
+## Addendum · region-level atlas (2026-11-28, later)
+Owner asked for the atlas to run full width on desktop and, on choosing a country, to zoom into the growing region. Done with public-domain data only:
+- `scripts/regions.py` reads Natural Earth 1:10m Admin 1 (states/provinces), keeps every unit of the four origin countries, simplifies them (Douglas–Peucker 0.03°, 0.012° for highlighted units) and writes `data/regions.json` (135 KB, committed). The shapefile itself is not committed.
+- Each coffee now carries `origin.admin1` (and `origin.zone` where the growing zone is below state level): Cerrado and Minas → Minas Gerais; Cauca → Cauca; Antigua → Sacatepéquez; Guji → Oromia (Guji Zone); Yirgacheffe → Southern Nations (Gedeo Zone). Natural Earth has no zone-level boundaries, so Guji and Gedeo are labelled but the fill is the state. No farm pins.
+- `scripts/atlas.mjs` adds a detail layer per country (faint admin outlines, fillable growing regions tagged with coffee slugs), a mainland bounding box per country and a centroid per growing region.
+- `collection.js` zooms the map to the country's box with a CSS transform (strokes are divided by the zoom factor so they stay hairline), fades the coarse 1:110m country outline out and the 1:10m detail in, moves the markers with the map, swaps country markers for region markers (coffee name + region), and offers "Back to the world". Chips, markers, outlines and the URL stay in sync.

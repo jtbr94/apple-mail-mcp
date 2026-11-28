@@ -162,10 +162,15 @@ export function homePage(site, coffees, sensory, atlas = null) {
     .map((f) => `<button type="button" class="chip" data-filter="profile" data-value="${esc(f.id)}" aria-pressed="false">${FAMILY_ICONS[f.id]}<span>${esc(f.label)}</span></button>`)
     .join('');
   const markers = atlas
-    ? countries.filter((co) => atlas.countries[co]).map((co) => `<button type="button" class="marker" data-marker="${esc(co)}" aria-pressed="false" style="left:${atlas.countries[co].x}%;top:${atlas.countries[co].y}%" aria-label="${esc(co)}: ${coffees.filter((c) => c.origin.country === co).map((c) => c.name).join(', ')}">${UI_ICONS.bean}<span class="marker-label">${esc(co)}</span></button>`).join('')
+    ? countries.filter((co) => atlas.countries[co]).map((co) => { const k = atlas.countries[co]; return `<button type="button" class="marker country" data-marker="${esc(co)}" data-x="${k.x}" data-y="${k.y}" data-bbox="${k.bbox.join(',')}" aria-pressed="false" style="left:${k.x}%;top:${k.y}%" aria-label="${esc(co)}: ${coffees.filter((c) => c.origin.country === co).map((c) => c.name).join(', ')}">${UI_ICONS.bean}<span class="marker-label">${esc(co)}</span></button>`; }).join('') +
+      coffees.filter((c) => atlas.regions?.[c.slug]).map((c) => { const r = atlas.regions[c.slug]; const where = c.origin.zone ? `${c.origin.zone}, ${r.region}` : r.region; return `<a class="marker region" href="#p-${esc(c.slug)}" data-slug="${esc(c.slug)}" data-country="${esc(c.origin.country)}" data-x="${r.x}" data-y="${r.y}" style="left:${r.x}%;top:${r.y}%" aria-label="${esc(c.name)}, grown in ${esc(where)}">${UI_ICONS.bean}<span class="marker-label">${esc(c.name)}<span class="marker-sub">${esc(where)}</span></span></a>`; }).join('')
     : '';
   const atlasHtml = atlas
-    ? `<div class="atlas" data-atlas data-src="/images/atlas.svg" hidden><div class="atlas-frame" style="aspect-ratio:${atlas.viewBox[0]} / ${atlas.viewBox[1]}"><div class="atlas-pan" data-atlas-pan><div class="atlas-map" data-atlas-map></div>${markers}</div></div></div>`
+    ? `<div class="atlas" data-atlas data-src="/images/atlas.svg" hidden>
+  <div class="atlas-head"><p class="atlas-title" data-atlas-title>Where the collection is grown</p><button type="button" class="textbtn atlas-back" data-atlas-back>Back to the world</button></div>
+  <div class="atlas-frame" style="aspect-ratio:${atlas.viewBox[0]} / ${atlas.viewBox[1]}"><div class="atlas-pan" data-atlas-pan><div class="atlas-map" data-atlas-map></div></div>${markers}</div>
+  <p class="muted small atlas-note">Regions are shown at state or province level from Natural Earth data; markers sit on the growing region, not on a farm.</p>
+</div>`
     : '';
   const body = `
 <section class="hero" aria-label="${esc(site.brand)}">

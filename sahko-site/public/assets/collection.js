@@ -60,26 +60,60 @@
   if (clearBtn) clearBtn.addEventListener('click', function () { selected.profile = []; setChips('profile'); apply(); });
 
   // ----- Origin Atlas -----
+  // World view shows one marker per country. Choosing a country zooms the map to that country,
+  // reveals its state/province outlines and highlights the growing region of each coffee from it.
   function loadAtlas() {
     if (atlasLoaded || !atlas) return;
     atlasLoaded = true;
     fetch(atlas.dataset.src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (svg) {
       var map = atlas.querySelector('[data-atlas-map]'); map.innerHTML = svg;
       map.querySelectorAll('.atlas-origin').forEach(function (p) { p.addEventListener('click', function () { toggleOrigin(p.dataset.country); }); });
+      map.querySelectorAll('.atlas-region').forEach(function (p) { p.addEventListener('click', function () { var slug = p.dataset.slugs.split(' ')[0]; var el = document.getElementById('p-' + slug); if (el) el.closest('[data-item]').scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
       syncAtlas();
     }).catch(function () { atlas.hidden = true; });
+  }
+  function placeMarker(b, s, tx, ty) {
+    var x = parseFloat(b.dataset.x), y = parseFloat(b.dataset.y);
+    b.style.left = (x * s + tx) + '%';
+    b.style.top = (y * s + ty) + '%';
   }
   function syncAtlas() {
     if (!atlas) return;
     var sel = selected.origin;
-    atlas.querySelectorAll('[data-marker]').forEach(function (b) { b.setAttribute('aria-pressed', String(has(sel, b.dataset.marker))); });
-    atlas.querySelectorAll('.atlas-origin').forEach(function (p) { p.classList.toggle('is-on', has(sel, p.dataset.country)); });
+    var country = sel.length === 1 ? sel[0] : null;
     var pan = atlas.querySelector('[data-atlas-pan]');
-    var one = sel.length === 1 ? atlas.querySelector('[data-marker="' + sel[0] + '"]') : null;
-    if (one) { var dx = 50 - parseFloat(one.style.left), dy = 50 - parseFloat(one.style.top); pan.style.transform = 'translate(' + (dx * 0.4).toFixed(1) + '%, ' + (dy * 0.4).toFixed(1) + '%) scale(1.3)'; }
-    else pan.style.transform = '';
+    var title = atlas.querySelector('[data-atlas-title]');
+    var s = 1, tx = 0, ty = 0;
+    if (country) {
+      var cm = atlas.querySelector('.marker.country[data-marker="' + country + '"]');
+      var bb = cm ? cm.dataset.bbox.split(',').map(Number) : null;
+      if (bb) {
+        var frame = atlas.querySelector('.atlas-frame').getBoundingClientRect();
+        var aspect = frame.width / frame.height; // percent units are not square: correct horizontally
+        var bw = bb[2] - bb[0], bh = bb[3] - bb[1];
+        s = Math.min(70 / Math.max(bw, 1), 70 / Math.max(bh, 1), 9);
+        var cx = (bb[0] + bb[2]) / 2, cy = (bb[1] + bb[3]) / 2;
+        tx = 50 - cx * s; ty = 50 - cy * s;
+        void aspect;
+      }
+    }
+    pan.style.transform = 'translate(' + tx.toFixed(2) + '%, ' + ty.toFixed(2) + '%) scale(' + s.toFixed(3) + ')';
+    atlas.style.setProperty('--zoom', s.toFixed(3));
+    atlas.classList.toggle('is-zoomed', !!country);
+    if (title) title.textContent = country ? 'Grown in ' + country : 'Where the collection is grown';
+    atlas.querySelectorAll('.marker').forEach(function (b) { placeMarker(b, s, tx, ty); });
+    atlas.querySelectorAll('.marker.country').forEach(function (b) { b.setAttribute('aria-pressed', String(has(sel, b.dataset.marker))); });
+    atlas.querySelectorAll('.marker.region').forEach(function (b) { b.classList.toggle('is-on', b.dataset.country === country); });
+    atlas.querySelectorAll('.atlas-origin').forEach(function (p) { p.classList.toggle('is-on', has(sel, p.dataset.country)); });
+    atlas.querySelectorAll('.atlas-detail').forEach(function (g) { g.classList.toggle('is-on', g.dataset.country === country); });
+    atlas.querySelectorAll('.atlas-region').forEach(function (p) { p.classList.toggle('is-on', p.dataset.country === country); });
   }
-  if (atlas) atlas.querySelectorAll('[data-marker]').forEach(function (b) { b.addEventListener('click', function () { toggleOrigin(b.dataset.marker); }); });
+  if (atlas) {
+    atlas.querySelectorAll('.marker.country').forEach(function (b) { b.addEventListener('click', function () { toggleOrigin(b.dataset.marker); }); });
+    var back = atlas.querySelector('[data-atlas-back]');
+    if (back) back.addEventListener('click', function () { selected.origin = []; setChips('origin'); apply(); });
+    window.addEventListener('resize', syncAtlas);
+  }
 
   // ----- start from URL -----
   var params = new URLSearchParams(location.search);
