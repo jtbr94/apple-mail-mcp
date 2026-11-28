@@ -1,8 +1,8 @@
 # Sahkō · The Coffee Atelier
 
-The Sahkō website rebuilt as an interactive coffee gallery: a horizontal orbital carousel of the real bags, a shared-element inspection that moves the chosen bag into an exhibition card, discovery by Collection / Origin / Profile, and Stripe pre-orders. No framework: plain HTML/CSS/JS rendered from JSON by Node, with four serverless functions.
+The Sahkō website rebuilt as a storefront on a Le Labo-style skeleton: announcement bar, quiet header, photographic hero with a caption strip, one wide bordered panel per coffee, bordered product columns with variant cards, a dense footer; discovery by Collection / Origin (with an atlas) / Profile; Stripe pre-orders. Desktop and phone are composed separately. No framework: plain HTML/CSS/JS rendered from JSON by Node, with four serverless functions.
 
-Design and engineering record: [`docs/sahko-experience/`](docs/sahko-experience/) (audit, research, three directions, technical plan, decision log, validation).
+Design and engineering record: [`docs/sahko-experience/`](docs/sahko-experience/) (audit, research, three directions, technical plan, decision log, validation, and 07-redirection for the move to the Le Labo skeleton).
 
 ## Run it
 
@@ -20,7 +20,7 @@ Without Stripe keys everything works except payment: the button explains that pr
 
 - `data/coffees.json` – the six coffees (origin, specs, intro, description, notes, lot, images, offers). `data/site.json` – brand, nav, pre-order copy, About/Wholesale copy, `pricesVerified`. `data/sensory.json` – tasting-note families for the Profile mode.
 - `src/templates.mjs` – every page as a template; `src/icons.mjs` – the monoline sensory icons.
-- `public/assets/orbit.js` – pure orbit geometry; `state.js` – inspection state machine; `atelier.js` – the gallery controller; `site.js` – theme, menu, forms; `styles.css` – all styling and tokens.
+- `public/assets/collection.js` – Collection / Origin / Profile filters and the atlas; `site.js` – theme, menu, forms, date; `styles.css` – all styling and tokens, with separate desktop, tablet and phone blocks.
 - `api/checkout.js`, `api/session.js`, `api/webhook.js` – Stripe; `api/inquiry.js` – wholesale/contact relay.
 - `scripts/build.mjs` – renders `public/`; `scripts/atlas.mjs` – builds the Origin Atlas SVG from Natural Earth data (public domain, via the `world-atlas` package); `scripts/server.mjs` – local server. `vercel.json` – build + legacy redirects.
 

@@ -103,6 +103,6 @@
     }).catch(function () {});
   }
 
-  // The gallery module is loaded only on the home page.
-  if (document.querySelector('[data-scene]')) { var s = document.createElement('script'); s.type = 'module'; s.src = ownSrc.replace(/site\.js(\?.*)?$/, 'atelier.js'); document.body.appendChild(s); }
+  // Collection filters and atlas, only where the panels exist.
+  if (document.querySelector('[data-panels]')) { var s = document.createElement('script'); s.src = ownSrc.replace(/site\.js(\?.*)?$/, 'collection.js'); s.defer = true; document.body.appendChild(s); }
 })();

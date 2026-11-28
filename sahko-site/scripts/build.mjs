@@ -39,16 +39,16 @@ write(
     ? home
         .replace(/^<!doctype html>\s*<html[^>]*>\s*<head>\s*/i, '')
         .replace(/<meta charset="utf-8">\s*<meta name="viewport"[^>]*>\s*/i, '')
-        .replace(/<\/head>\s*<body class="([^"]*)">/i, '<script>document.documentElement.dataset.routing="hash";</script><div class="$1">')
+        .replace(/<\/head>\s*<body class="([^"]*)">/i, '<div class="$1">')
         .replace(/<\/body>\s*<\/html>\s*$/i, '</div>')
     : home
 );
 coffees.forEach((c, i) => write(path.join('coffee', c.slug, 'index.html'), coffeePage(site, c, i, coffees, sensory)));
-write(path.join('about', 'index.html'), aboutPage(site));
-write(path.join('wholesale', 'index.html'), wholesalePage(site));
-write(path.join('contact', 'index.html'), contactPage(site));
-write(path.join('success', 'index.html'), successPage(site));
-write('404.html', notFoundPage(site));
+write(path.join('about', 'index.html'), aboutPage(site, coffees));
+write(path.join('wholesale', 'index.html'), wholesalePage(site, coffees));
+write(path.join('contact', 'index.html'), contactPage(site, coffees));
+write(path.join('success', 'index.html'), successPage(site, coffees));
+write('404.html', notFoundPage(site, coffees));
 write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#111110"/><text x="32" y="43" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#f5f3ec">S</text></svg>`);
 // legacy product URLs from the Framer site keep working
 const legacy = coffees.map((c) => `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/coffee/${c.slug}/"><link rel="canonical" href="${site.url}/coffee/${c.slug}/"><title>${c.name}</title><a href="/coffee/${c.slug}/">${c.name}</a>`);

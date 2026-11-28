@@ -60,3 +60,13 @@ home-desktop, inspect-mid (bag in flight, lines clipped), inspect-done, inspect-
 - Manual screen-reader pass (VoiceOver/NVDA).
 - Real-device motion feel; the flick carry (`≤ half a step`) is tuned by eye in headless Chromium.
 - The About photograph's licence.
+
+
+## Round 3 · storefront on the Le Labo skeleton (2026-11-28)
+The orbital gallery was replaced after owner feedback (see 07-redirection). Re-validated against the local build:
+- `npm test`: **10 pass** (checkout, webhook, inquiry, catalogue; the orbit and state-machine tests went with their modules).
+- Storefront script (36 assertions): **36 pass**: six panels; Profile "floral" keeps four and writes `?mode=profile&f=floral`; Clear restores six; Origin loads the atlas, a marker filters to Brazil, the chip mirrors it and the map glides; `?mode=origin&f=Ethiopia` restores; the hero caption "Choose a profile" switches the collection to Profile; the coffee page has one order card per weight, quantity steps, and surfaces the "not configured" message without Stripe; legacy `/wholesale/guji/` redirects; theme persists; no horizontal overflow at 320, 390, 768, 1024 and 1440 on home, coffee and wholesale; the phone menu opens.
+- axe-core: **clean** on home, coffee, wholesale and about after moving the announcement bar inside the header landmark (the nav row stays sticky; the bar scrolls away).
+- Screenshots in `screenshots/`: home-desktop, home-scrolled, home-768, home-320, home-mobile, mobile-menu, mobile-origin, origin-desktop, coffee-desktop, coffee-mobile, about-desktop, wholesale-mobile.
+
+Critique after seeing it: the desktop now has its own composition (1200 px column, 5/7 panels with facts, 4-up specifications, 5-up related cards, 4-column footer) and the phone its own (two-up cards, stacked captions, 2-up specs and offers). The hero photograph is only 800 px wide and softens at 1440; a higher-resolution original is the single biggest visual upgrade available. The far-right of each panel is still airy on very wide screens; the column is capped at 1200 px on purpose.
