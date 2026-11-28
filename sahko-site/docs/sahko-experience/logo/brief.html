@@ -1,0 +1,150 @@
+<title>Sahkō Mark Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a single reading column on the brand's cream ground; the mark shown live as inline SVG so it can be copied. */
+:root{--bg:#f7f5f3;--fg:#1c1917;--muted:rgba(28,25,23,.62);--line:#e5e0d6;--surface:#ebe7de;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,-apple-system,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#252523;--fg:#f5f3ec;--muted:rgba(245,243,236,.62);--line:#353431;--surface:#2d2c29;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#252523;--fg:#f5f3ec;--muted:rgba(245,243,236,.62);--line:#353431;--surface:#2d2c29;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:300 15px/1.5 var(--sans);letter-spacing:-.01em;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:880px;margin:0 auto}
+header{padding:48px 0 24px;border-bottom:1px solid var(--line)}
+h1{font:400 clamp(40px,7vw,64px)/1 var(--serif);letter-spacing:-.035em;margin:12px 0 10px;text-wrap:balance}
+h2{font:400 28px/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 14px}
+h3{font:400 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.macron{display:inline-block;width:22px;height:1.5px;background:currentColor;vertical-align:middle;margin-right:10px}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+p{margin:0 0 12px;max-width:62ch}
+ul{margin:0 0 12px;padding-left:18px;max-width:62ch}li{margin:4px 0}
+.lead{font-size:18px;line-height:1.45;max-width:46ch}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.cell{border:1px solid var(--line);padding:22px 18px 14px;display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+.cell.dark{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.cell .cap{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.65;align-self:flex-start}
+.lock{display:flex;align-items:center;gap:18px}.wm{font:400 44px/1 var(--serif);letter-spacing:-.03em}
+.sizes{display:flex;align-items:flex-end;gap:22px}
+img{max-width:100%;height:auto;display:block;border:1px solid var(--line)}
+figure{margin:18px 0 0}figcaption{font-size:12px;color:var(--muted);margin-top:8px}
+pre{background:var(--surface);border:1px solid var(--line);padding:14px 16px;overflow-x:auto;font:12px/1.5 var(--mono);letter-spacing:0;margin:10px 0 0;white-space:pre-wrap;word-break:break-word}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:640px){.two{grid-template-columns:1fr}.wm{font-size:36px}}
+.donts li::marker{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--fg);padding:8px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--fg);cursor:pointer;margin-top:10px}
+.btn:hover{background:var(--fg);color:var(--bg)}
+</style>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Sahkō · identity brief · for handoff</p>
+  <h1>The mark is the ō.</h1>
+  <p class="lead">A disc beneath a line: the sun just under the horizon, which is what dawn is. It is drawn from the last letter of the name, so nothing is added to the wordmark and nothing has to be explained.</p>
+</header>
+
+<section>
+  <h3>01 · The mark</h3>
+  <div class="grid">
+    <div class="cell"><span class="cap">From the wordmark</span><span class="wm" style="color:var(--muted)">Sahk<span style="color:var(--fg)">ō</span></span></div>
+    <div class="cell"><span class="cap">Hairline · web, label</span><svg width="120" height="120" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-label="Sahkō mark, hairline"><line x1="22" y1="44" x2="138" y2="44"/><circle cx="80" cy="104" r="44"/></svg></div>
+    <div class="cell"><span class="cap">Solid · stamp, thread, favicon</span><svg width="120" height="120" viewBox="0 0 160 160" fill="currentColor" aria-label="Sahkō mark, solid"><rect x="22" y="40" width="116" height="5" rx="2.5"/><circle cx="80" cy="104" r="44"/></svg></div>
+    <div class="cell dark"><span class="cap">Reversed · foil, dark grounds</span><svg width="120" height="120" viewBox="0 0 160 160" fill="currentColor" aria-label="Sahkō mark, reversed"><rect x="22" y="40" width="116" height="5" rx="2.5"/><circle cx="80" cy="104" r="44"/></svg></div>
+  </div>
+</section>
+
+<section>
+  <h3>02 · Construction, one rule</h3>
+  <div class="two">
+    <div>
+      <p>Take the disc's radius as the unit. The line sits one radius above the top of the disc and extends a third of the radius beyond it on each side. The line is 5 units thick on a 100-unit disc. The two never touch. The gap is the hour before sunrise.</p>
+      <p>Solid and hairline versions share the geometry. Only the stroke changes. At 16 px the solid version is a 1.5 px line over a 9 px disc.</p>
+      <p class="muted">Final geometry should be rebuilt from the ō glyph of PP Eiko Medium once the web licence is bought, so mark and wordmark share one drawing.</p>
+    </div>
+    <div class="cell" style="align-items:flex-start">
+      <span class="cap">Sizes</span>
+      <div class="sizes">
+        <svg width="64" height="64" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="12" height="1.5"/><circle cx="8" cy="10.5" r="4.5"/></svg>
+        <svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="12" height="1.5"/><circle cx="8" cy="10.5" r="4.5"/></svg>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="12" height="1.5"/><circle cx="8" cy="10.5" r="4.5"/></svg>
+      </div>
+      <span class="cap">64 · 32 · 16 px</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h3>03 · Lockups</h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="cell" style="align-items:flex-start"><span class="cap">Horizontal</span><div class="lock"><svg width="36" height="36" viewBox="0 0 160 160" fill="currentColor"><rect x="22" y="40" width="116" height="5" rx="2.5"/><circle cx="80" cy="104" r="44"/></svg><span class="wm">Sahkō</span></div></div>
+    <div class="cell"><span class="cap">Stacked</span><svg width="34" height="34" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="7"><line x1="22" y1="44" x2="138" y2="44"/><circle cx="80" cy="104" r="44"/></svg><span class="wm" style="font-size:34px">Sahkō</span></div>
+    <div class="cell" style="align-items:flex-start"><span class="cap">Wordmark alone</span><span class="wm" style="font-size:52px">Sahkō</span><p class="muted" style="font-size:13px">Most of the time this is all that appears. The mark is for places a word cannot go.</p></div>
+  </div>
+  <p style="margin-top:16px">The wordmark does not change: PP Eiko Medium, mixed case, tight tracking, macron intact. No letterspaced capitals anywhere in the identity.</p>
+</section>
+
+<section>
+  <h3>04 · Where it goes</h3>
+  <ul>
+    <li><strong>Bag label</strong>: unchanged in size and position, lower left. The mark is a small corner detail at top right of the label, about the x-height of the wordmark.</li>
+    <li><strong>Seal</strong>: the solid mark as a blind emboss or a single black stamp on the bag's fold.</li>
+    <li><strong>Cap, mug, tote</strong>: the mark alone, small, in thread or glaze. Never the wordmark enlarged.</li>
+    <li><strong>Web</strong>: the hairline mark as favicon and in the footer; the macron rule as the active indicator, divider and link affordance (already live on the site).</li>
+    <li><strong>Tagline</strong>: "The fragrance of dawn" is set small in the light sans, only on the About page and in the footer. Not on packaging, not beside the mark.</li>
+  </ul>
+</section>
+
+<section>
+  <h3>05 · What to avoid</h3>
+  <ul class="donts">
+    <li>A sun above horizon lines, a sun with waves, a cup with steam. All three are generic and unregistrable.</li>
+    <li>Wide-tracked capitals for the name. It changes the brand's voice from quiet to "luxury template".</li>
+    <li>Enlarging or centring the label on the bag, or redesigning the bag shape or weight.</li>
+    <li>Putting the tagline on the pack.</li>
+    <li>Any second colour. Ink on cream, cream on ink, nothing else.</li>
+  </ul>
+</section>
+
+<section>
+  <h3>06 · Illustration voice</h3>
+  <p>For story moments only (About page, postcards, totes, a wholesale deck), never for the logo: dry charcoal or oil pastel on cream paper, thick confident strokes, slightly wrong, nothing centred. Subjects are the brand's own objects: the bag with its small label, a heap of roasted beans, the ō drawn by hand. Black ink only, no shading, white paper showing through the fill.</p>
+  <figure><img src="illustrated.png" alt="Three charcoal drawings on cream sheets: the Sahkō bag with its small label, a heap of roasted beans, and the ō drawn as a disc under a line; below, the clean mark at four sizes and in lockup" loading="lazy"><figcaption>Procedural study; the compositions are final, the texture should be redrawn by hand.</figcaption></figure>
+  <figure><img src="board.png" alt="The ō mark board: from the wordmark, hairline, solid and reversed; construction; lockups; applications on label, cap and mug" loading="lazy"><figcaption>The mark board.</figcaption></figure>
+</section>
+
+<section>
+  <h3>07 · Copy this into another thread</h3>
+  <p class="muted">A self-contained brief. Everything a designer or another model needs is in the block.</p>
+  <button class="btn" type="button" id="copyBrief">Copy brief</button>
+  <pre id="briefText">SAHKŌ · MARK BRIEF
+
+Brand: Sahkō, specialty coffee. Quiet luxury, Japanese editorial restraint, fragrance-house references. Wordmark is "Sahkō" in PP Eiko Medium, mixed case, tight tracking, macron on the ō. Packaging is a matte ivory folded-top bag with a small label lower left carrying the data (region, varietal, altitude, process, harvest, acidity, body, roast, lot). Palette: cream #F5F3EC / #F7F5F3 ground, ink #111110 / #1C1917, hairlines #E5E0D6. Light sans (Modern Gothic / Inter 300) for data.
+
+The mark: the ō. A disc beneath a line = the sun just under the horizon = dawn. Drawn from the last letter of the name.
+
+Construction: r = disc radius. Line sits 1r above the top of the disc, extends r/3 beyond the disc on each side, thickness 0.05 × diameter (5 on a 100 disc), rounded ends. Line and disc never touch. Hairline version: same geometry, stroke 1.5 on a 160 canvas.
+
+Versions: solid (stamp, thread, favicon), hairline (web, label), reversed (foil, dark grounds). Final geometry to be rebuilt from the PP Eiko Medium ō glyph.
+
+Lockups: mark left of wordmark (horizontal); mark above wordmark (stacked); wordmark alone is the default. Tagline "The fragrance of dawn" only small, in the light sans, on About and footer. Never on pack, never beside the mark.
+
+Placement: label unchanged (lower left, small), mark as a corner detail top right of the label; solid mark embossed or stamped on the seal; mark alone on cap, mug, tote; hairline mark as favicon; the macron rule as the UI device on the site.
+
+Avoid: sun over horizon lines, sun with wave, cup with steam; letterspaced capitals; enlarging or centring the label; changing the bag; tagline on pack; any second colour.
+
+Illustration voice (story moments only, never logos): dry charcoal / oil pastel on cream, thick imperfect strokes, nothing centred, black only, white paper through the fill. Subjects: the bag with its label, roasted beans, the ō drawn by hand.
+
+SVG, solid:
+&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="currentColor"&gt;&lt;rect x="22" y="40" width="116" height="5" rx="2.5"/&gt;&lt;circle cx="80" cy="104" r="44"/&gt;&lt;/svg&gt;
+
+SVG, hairline:
+&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"&gt;&lt;line x1="22" y1="44" x2="138" y2="44"/&gt;&lt;circle cx="80" cy="104" r="44"/&gt;&lt;/svg&gt;
+
+Open decisions for the owner: buy PP Eiko and Modern Gothic web licences; confirm the tagline stays off packaging.</pre>
+</section>
+
+<section style="border-bottom:0">
+  <h3>08 · Files</h3>
+  <p>In the repository under <code>sahko-site/docs/sahko-experience/logo/</code>: <code>sahko-mark.svg</code>, <code>sahko-mark-hairline.svg</code>, <code>board.html</code> and <code>board.png</code>, <code>illustrated.svg</code>, <code>illustrated.png</code> and the generator <code>draw.mjs</code>.</p>
+</section>
+</div>
+<script>
+(function(){var b=document.getElementById('copyBrief'),t=document.getElementById('briefText');if(!b)return;b.addEventListener('click',function(){var txt=t.textContent;var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy brief'},1600)};try{navigator.clipboard.writeText(txt).then(done,fallback)}catch(e){fallback()}function fallback(){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}});})();
+</script>
