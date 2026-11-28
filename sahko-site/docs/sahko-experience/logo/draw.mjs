@@ -72,71 +72,46 @@ function bag(ox, oy) {
   return `<g transform="rotate(-2.5 ${ox + 160} ${oy + 240})">${g}</g>`;
 }
 
-// ---------- Panel 2: dawn, the ō ----------
-function dawn(ox, oy) {
+// ---------- Panel 2: a heap of roasted beans ----------
+function bean(cx, cy, r, a) {
+  // an ellipse with the centre seam, rotated by a
+  const pts = circlePts(0, 0, 1, 28).map(([x, y]) => { const X = x * r * 1.55, Y = y * r; return [cx + X * Math.cos(a) - Y * Math.sin(a), cy + X * Math.sin(a) + Y * Math.cos(a)]; });
+  let g = fill(pts, { passes: 2, jitter: 1.2 });
+  const seam = [[-r * 1.2, 0], [-r * 0.4, r * 0.18], [r * 0.4, -r * 0.18], [r * 1.2, 0]].map(([X, Y]) => [cx + X * Math.cos(a) - Y * Math.sin(a), cy + X * Math.sin(a) + Y * Math.cos(a)]);
+  g += stroke(seam, { width: 3.4, passes: 1, jitter: 0.5, color: '#f4f1e8', opacity: 0.95 });
+  return g;
+}
+function beans(ox, oy) {
   let g = '';
-  // horizon: one long, slightly broken charcoal line
-  g += stroke([[ox + 20, oy + 140], [ox + 130, oy + 136], [ox + 240, oy + 142], [ox + 320, oy + 138]], { width: 11, passes: 3, jitter: 2.4 });
+  // a loose heap: denser at the centre, scattered at the edges, like beans tipped from a scoop
+  const cx = ox + 170, cy = oy + 290;
+  for (let i = 0; i < 26; i++) {
+    const t = Math.pow(rnd(), 0.55);
+    const ang = rnd() * Math.PI * 2;
+    const dx = Math.cos(ang) * t * 150, dy = Math.sin(ang) * t * 92 - t * 8;
+    g += bean(cx + dx, cy + dy, 21 + rnd() * 6, rnd() * Math.PI);
+  }
+  // the shadow of the heap: a thin charcoal line beneath
+  g += stroke([[cx - 170, cy + 116], [cx - 40, cy + 120], [cx + 60, cy + 117], [cx + 170, cy + 121]], { width: 4, passes: 2, jitter: 1.6, opacity: 0.5 });
+  return g;
+}
+
+// ---------- Panel 3: the ō, drawn ----------
+function omark(ox, oy) {
+  let g = '';
+  // the horizon: one long, slightly broken charcoal line
+  g += stroke([[ox + 24, oy + 170], [ox + 130, oy + 166], [ox + 240, oy + 172], [ox + 316, oy + 168]], { width: 12, passes: 3, jitter: 2.6 });
   // the sun just under it: a heavy filled disc, dry at the edges
-  g += fill(circlePts(ox + 168, oy + 268, 96, 72), { passes: 4, jitter: 3.2 });
-  // the letter beneath, as a caption, hand-set
-  g += letters('saḥar', ox + 40, oy + 410, 22, { family: "'Inter', system-ui, sans-serif", weight: 300 });
-  g += letters('香', ox + 300, oy + 412, 30, { anchor: 'end', family: "'Noto Serif JP', 'Hiragino Mincho ProN', serif" });
+  g += fill(circlePts(ox + 170, oy + 300, 92, 72), { passes: 4, jitter: 3.2 });
   return g;
 }
 
-// ---------- Panel 3: the molecule (2-furfurylthiol) ----------
-// furan ring: five-membered, O at the top vertex; CH2–SH chain from C2.
-function molecule(ox, oy, R = 74, cx = 120, cy = 262) {
-  cx += ox; cy += oy;
-  const ang = (k) => -Math.PI / 2 + (k * 2 * Math.PI) / 5; // k=0 is O at top
-  const V = [0, 1, 2, 3, 4].map((k) => [cx + Math.cos(ang(k)) * R, cy + Math.sin(ang(k)) * R]);
-  let g = '';
-  // ring edges, leaving the O vertex open (the oxygen is drawn as a small ring)
-  g += stroke([V[1], V[2], V[3], V[4]], { width: 8, passes: 3, jitter: 1.8 });
-  // bonds into O, stopping short of the circle
-  const gapTo = (a, b, gap) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); const t = (d - gap) / d; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
-  g += stroke([V[1], gapTo(V[1], V[0], 16)], { width: 8, passes: 3, jitter: 1.8 });
-  g += stroke([V[4], gapTo(V[4], V[0], 16)], { width: 8, passes: 3, jitter: 1.8 });
-  // O as an open circle
-  g += stroke(circlePts(V[0][0], V[0][1], 12, 30), { width: 6, passes: 3, jitter: 1.2 });
-  // the two double bonds as inner parallel strokes (C2=C3, C4=C5)
-  const inner = (a, b) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; const vx = cx - mx, vy = cy - my; const L = Math.hypot(vx, vy); const ux = vx / L, uy = vy / L; const o = 13; const sh = 0.78; return [[mx + (a[0] - mx) * sh + ux * o, my + (a[1] - my) * sh + uy * o], [mx + (b[0] - mx) * sh + ux * o, my + (b[1] - my) * sh + uy * o]]; };
-  g += stroke(inner(V[1], V[2]), { width: 6, passes: 2, jitter: 1.4 });
-  g += stroke(inner(V[3], V[4]), { width: 6, passes: 2, jitter: 1.4 });
-  // side chain from C2 (V[1]): CH2 then S then H
-  const c2 = V[1];
-  const ch2 = [c2[0] + 64, c2[1] - 40];
-  const s = [ch2[0] + 66, ch2[1] + 30];
-  g += stroke([c2, ch2, s], { width: 8, passes: 3, jitter: 1.8 });
-  // S as a heavy letter, H as a short stroke after it
-  // S drawn as two arcs, like a charcoal letter
-  const sx = s[0] + 14, sy = s[1];
-  const bez = (p0, c1, c2, p1, n = 20) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [u * u * u * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p1[0], u * u * u * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * p1[1]]; });
-  const sPts = [...bez([sx + 12, sy - 20], [sx - 18, sy - 24], [sx - 16, sy - 1], [sx, sy]), ...bez([sx, sy], [sx + 16, sy + 1], [sx + 18, sy + 24], [sx - 12, sy + 20]).slice(1)];
-  g += stroke(sPts, { width: 7, passes: 3, jitter: 1.2 });
-  g += stroke([[s[0] + 44, s[1] - 14], [s[0] + 44, s[1] + 14]], { width: 6, passes: 2, jitter: 1.2 });
-  g += stroke([[s[0] + 44, s[1]], [s[0] + 66, s[1]]], { width: 6, passes: 2, jitter: 1.2 });
-  g += stroke([[s[0] + 66, s[1] - 14], [s[0] + 66, s[1] + 14]], { width: 6, passes: 2, jitter: 1.2 });
-  // the O written small inside its ring
-  return g;
-}
-
-// ---------- clean emblem (vector, for the system) ----------
-function emblemClean(ox, oy, R = 26, sw = 2.2) {
-  const cx = ox, cy = oy;
-  const ang = (k) => -Math.PI / 2 + (k * 2 * Math.PI) / 5;
-  const V = [0, 1, 2, 3, 4].map((k) => [cx + Math.cos(ang(k)) * R, cy + Math.sin(ang(k)) * R]);
-  const gapTo = (a, b, gap) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); const t = (d - gap) / d; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
-  const P = (pts) => pts.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2)).join(' ');
-  const c2 = V[1], ch2 = [c2[0] + R * 0.95, c2[1] - R * 0.55], s = [ch2[0] + R * 1.0, ch2[1] + R * 0.42];
-  return `<g fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
-    <path d="${P([V[1], V[2], V[3], V[4]])}"/>
-    <path d="${P([V[1], gapTo(V[1], V[0], R * 0.28)])}"/><path d="${P([V[4], gapTo(V[4], V[0], R * 0.28)])}"/>
-    <circle cx="${V[0][0].toFixed(2)}" cy="${V[0][1].toFixed(2)}" r="${(R * 0.2).toFixed(2)}"/>
-    <path d="${P([c2, ch2, s])}"/>
-    <circle cx="${s[0].toFixed(2)}" cy="${s[1].toFixed(2)}" r="${(R * 0.2).toFixed(2)}" fill="${INK}"/>
-  </g>`;
+// ---------- clean ō mark (vector, for the system) ----------
+function omarkClean(cx, cy, r, { solid = true, sw = 2 } = {}) {
+  const lineW = r * 2.66, lineY = cy - r - r; // the line sits one radius above the disc and is a third longer each side
+  return solid
+    ? `<g fill="${INK}"><rect x="${(cx - lineW / 2).toFixed(2)}" y="${(lineY - r * 0.07).toFixed(2)}" width="${lineW.toFixed(2)}" height="${(r * 0.14).toFixed(2)}" rx="${(r * 0.07).toFixed(2)}"/><circle cx="${cx}" cy="${cy}" r="${r}"/></g>`
+    : `<g fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round"><line x1="${(cx - lineW / 2).toFixed(2)}" y1="${lineY.toFixed(2)}" x2="${(cx + lineW / 2).toFixed(2)}" y2="${lineY.toFixed(2)}"/><circle cx="${cx}" cy="${cy}" r="${r}"/></g>`;
 }
 
 const W = 1800, H = 1240;
@@ -155,29 +130,28 @@ const sx = (i) => left + i * (sheetW + gap);
 svg += paper(sx(0), top, sheetW, sheetH) + paper(sx(1), top, sheetW, sheetH) + paper(sx(2), top, sheetW, sheetH);
 svg = svg.replace('fill="url(#paperGrain)"', 'fill="url(#paperGrainP)"').replaceAll('fill="url(#paperGrain)" opacity="0.35"', 'fill="url(#paperGrainP)" opacity="0.35"');
 svg += `<g transform="translate(${sx(0) + 60},${top + 56})">${bag(0, 0)}</g>`;
-svg += `<g transform="translate(${sx(1) + 50},${top + 70})">${dawn(0, 0)}</g>`;
-svg += `<g transform="translate(${sx(2) + 40},${top + 40})">${molecule(0, 0)}</g>`;
+svg += `<g transform="translate(${sx(1) + 50},${top + 50})">${beans(0, 0)}</g>`;
+svg += `<g transform="translate(${sx(2) + 50},${top + 60})">${omark(0, 0)}</g>`;
 // captions under the sheets, quiet
 const cap = (x, t) => `<text x="${x}" y="${top + sheetH + 44}" font-family="Inter, system-ui, sans-serif" font-size="12" letter-spacing="2" fill="#8a847a">${t}</text>`;
-svg += cap(sx(0), 'THE BAG') + cap(sx(1), 'SAḤAR · 香 · DAWN') + cap(sx(2), '2-FURFURYLTHIOL · THE SMELL OF ROASTING');
+svg += cap(sx(0), 'THE BAG') + cap(sx(1), 'THE BEANS') + cap(sx(2), 'THE Ō');
 // header and the clean emblem row
 svg += `<text x="${W / 2}" y="88" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-size="54" letter-spacing="-1.5" fill="${INK}">Sahkō</text>`;
-svg += `<text x="${W / 2}" y="118" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" letter-spacing="3" fill="#8a847a">THE FRAGRANCE OF DAWN · EMBLEM STUDY</text>`;
+svg += `<text x="${W / 2}" y="118" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" letter-spacing="3" fill="#8a847a">ILLUSTRATION STUDY</text>`;
 const rowY = top + sheetH + 150;
-svg += `<text x="${left}" y="${rowY - 40}" font-family="Inter, system-ui, sans-serif" font-size="12" letter-spacing="2" fill="#8a847a">THE EMBLEM, DRAWN CLEAN · FURAN RING, OXYGEN OPEN, SULPHUR SOLID</text>`;
-svg += emblemClean(left + 60, rowY + 40, 34, 2.4);
-svg += emblemClean(left + 210, rowY + 40, 22, 1.8);
-svg += emblemClean(left + 300, rowY + 40, 14, 1.4);
-svg += emblemClean(left + 360, rowY + 40, 9, 1.1);
-// lockup with wordmark
-svg += emblemClean(left + 520, rowY + 40, 18, 1.6);
-svg += `<text x="${left + 580}" y="${rowY + 54}" font-family="'Instrument Serif', Georgia, serif" font-size="46" letter-spacing="-1.4" fill="${INK}">Sahkō</text>`;
-// the letters S H O picked out of the name
-svg += `<text x="${left + 900}" y="${rowY + 54}" font-family="'Instrument Serif', Georgia, serif" font-size="46" letter-spacing="-1.4" fill="#c9c2b4">S<tspan fill="#c9c2b4">a</tspan><tspan fill="${INK}">h</tspan><tspan fill="#c9c2b4">k</tspan><tspan fill="${INK}">ō</tspan></text>`;
-svg = svg.replace(`font-size="46" letter-spacing="-1.4" fill="#c9c2b4">S<tspan`, `font-size="46" letter-spacing="-1.4" fill="${INK}">S<tspan`);
-svg += `<text x="${left + 900}" y="${rowY + 84}" font-family="Inter, system-ui, sans-serif" font-size="12" letter-spacing="2" fill="#8a847a">S · H · O — THE ATOMS OF AROMA ARE IN THE NAME</text>`;
+svg += `<text x="${left}" y="${rowY - 40}" font-family="Inter, system-ui, sans-serif" font-size="12" letter-spacing="2" fill="#8a847a">THE SAME MARK, DRAWN CLEAN · SOLID FOR STAMP AND THREAD, HAIRLINE FOR WEB AND LABEL</text>`;
+svg += omarkClean(left + 60, rowY + 60, 26);
+svg += omarkClean(left + 160, rowY + 60, 16);
+svg += omarkClean(left + 230, rowY + 60, 9);
+svg += omarkClean(left + 275, rowY + 60, 5);
+svg += omarkClean(left + 380, rowY + 60, 26, { solid: false, sw: 1.6 });
+svg += omarkClean(left + 480, rowY + 60, 16, { solid: false, sw: 1.4 });
+svg += omarkClean(left + 640, rowY + 60, 14);
+svg += `<text x="${left + 690}" y="${rowY + 74}" font-family="'Instrument Serif', Georgia, serif" font-size="46" letter-spacing="-1.4" fill="${INK}">Sahkō</text>`;
+svg += `<text x="${left + 900}" y="${rowY + 74}" font-family="'Instrument Serif', Georgia, serif" font-size="46" letter-spacing="-1.4" fill="#c9c2b4">Sahk<tspan fill="${INK}">ō</tspan></text>`;
+svg += `<text x="${left + 900}" y="${rowY + 104}" font-family="Inter, system-ui, sans-serif" font-size="12" letter-spacing="2" fill="#8a847a">THE MARK IS THE LAST LETTER OF THE NAME</text>`;
 svg += '</svg>';
 fs.writeFileSync('illustrated.svg', svg);
 // standalone clean emblem file
-fs.writeFileSync('sahko-emblem.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">${emblemClean(44, 52, 30, 2.2).replaceAll(INK, 'currentColor')}</svg>`);
+
 console.log('ok', (svg.length / 1024).toFixed(0), 'KB');
